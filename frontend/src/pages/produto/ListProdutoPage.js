@@ -2,11 +2,12 @@ import './ListProdutoPage.css'
 import { createHeader } from '../../shared/Header.js'
 import { logout } from '../../shared/util.js';
 import { isAuthenticated } from '../../shared/auth.js';
+import { api } from '../../shared/api.js';
 
 const pageName = 'Produto';
 
 class ListProdutoPage extends HTMLElement {
-    connectedCallback() {
+    async connectedCallback() {
         if (!isAuthenticated()) {
             document.querySelector('ion-router').push('/login', 'root');
             return;
@@ -22,34 +23,23 @@ class ListProdutoPage extends HTMLElement {
         this.querySelector('#logout-btn')
         .addEventListener('click', logout);
 
-        // buscando os produtos
-        const produtos = this.fetchProdutos() || [];
-        
-        // renderizando os produtos no HTML
-        this.renderProdutos(produtos);
+        const container = this.querySelector(".list-produto");
+        container.innerHTML = '<p class="ion-padding">Carregando produtos...</p>';
+
+        try {
+            // buscando os produtos cadastrados no backend
+            const produtos = await this.fetchProdutos();
+
+            // renderizando os produtos no HTML
+            this.renderProdutos(produtos || []);
+        } catch (error) {
+            container.innerHTML = '<p class="ion-padding">Erro ao carregar produtos.</p>';
+            console.error('Erro ao carregar produtos:', error);
+        }
     }
 
-    fetchProdutos() {
-        return [
-            {
-                "id": 1,
-                "dsc_produto": "Macarronada",
-                "valor_unit": 20.99,
-                "status": 1
-            },
-            {
-                "id": 2,
-                "dsc_produto": "Feijoada",
-                "valor_unit": 30.99,
-                "status": 0
-            },
-            {
-                "id": 3,
-                "dsc_produto": "Strogonoff de Frango",
-                "valor_unit": 25.99,
-                "status": 1
-            }
-        ]
+    async fetchProdutos() {
+        return await api.get('/produto');
     }
 
     renderProdutos(produtos) {
