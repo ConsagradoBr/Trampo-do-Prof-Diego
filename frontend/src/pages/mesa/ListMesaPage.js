@@ -2,11 +2,12 @@ import './ListMesaPage.css'
 import { createHeader } from '../../shared/Header.js'
 import { logout } from '../../shared/util.js';
 import { isAuthenticated } from '../../shared/auth.js';
+import { api } from '../../shared/api.js';
 
 const pageName = 'Mesa';
 
 class ListMesaPage extends HTMLElement {
-    connectedCallback() {
+    async connectedCallback() {
         if (!isAuthenticated()) {
             document.querySelector('ion-router').push('/login', 'root');
             return;
@@ -22,28 +23,26 @@ class ListMesaPage extends HTMLElement {
         this.querySelector('#logout-btn')
         .addEventListener('click', logout);
 
-        const mesas = this.fetchMesas() || [];
-        this.renderMesas(mesas);
+        await this.loadMesas();
     }
 
-    fetchMesas() {
-        return [
-            {
-                "id": 1,
-                "qtd_cadeiras": 4
-            },
-            {
-                "id": 2,
-                "qtd_cadeiras": 6
-            },
-            {
-                "id": 3,
-                "qtd_cadeiras": 2
-            }
-        ]
+    async loadMesas() {
+        const container = this.querySelector(".list-mesa");
+        container.innerHTML = '<p class="ion-padding">Carregando mesas...</p>';
+
+        try {
+            const [mesas, comandas] = await Promise.all([
+                api.get('/mesa'),
+                api.get('/comanda')
+            ]);
+            this.renderMesas(mesas || [], comandas || []);
+        } catch (error) {
+            container.innerHTML = '<p class="ion-padding">Erro ao carregar mesas.</p>';
+            console.error('Erro ao carregar mesas:', error);
+        }
     }
 
-    renderMesas(mesas) {
+    renderMesas(mesas, comandas) {
         const container = this.querySelector(".list-mesa");
 
         if (mesas.length === 0) {
@@ -51,24 +50,36 @@ class ListMesaPage extends HTMLElement {
             return;
         }
 
+        const comandasAtivas = comandas.filter(comanda => !['FECHADA', 'CANCELADA'].includes(comanda.status_comanda));
+        const comandaPorMesa = new Map(comandasAtivas.map(comanda => [Number(comanda.id_mesa), comanda]));
+
+        const labelStatus = (status) => ({
+            DISPONIVEL: 'Disponível',
+            OCUPADA: 'Ocupada',
+            INATIVA: 'Inativa'
+        }[status] || 'Disponível');
+
+        const colorStatus = (status) => ({
+            DISPONIVEL: 'success',
+            OCUPADA: 'warning',
+            INATIVA: 'medium'
+        }[status] || 'success');
+
         const mesaItems = mesas.map(mesa => `
-            <ion-item>
-                <ion-label>
-                    <h2>Mesa ${mesa.id}</h2>
-                    <p>${mesa.qtd_cadeiras} cadeiras</p>
-                </ion-label>
+            <ion-card class="mesa-card mesa-${mesa.status_mesa || 'DISPONIVEL'}">
+                <ion-card-header>
+                    <div class="mesa-card-top">
+                        <ion-card-title>Mesa ${String(mesa.id).padStart(2, '0')}</ion-card-title>
+                        <ion-badge color="${colorStatus(mesa.status_mesa)}">${labelStatus(mesa.status_mesa)}</ion-badge>
+                    </div>
+                </ion-card-header>
+                <ion-card-content>
+                    <p><ion-icon name="people-outline"></ion-icon> ${mesa.qtd_cadeiras} lugares</p>
+                    ${comandaPorMesa.has(Number(mesa.id)) ? `<p><ion-icon name="receipt-outline"></ion-icon> Comanda #${comandaPorMesa.get(Number(mesa.id)).id}</p>` : '<p><ion-icon name="checkmark-circle-outline"></ion-icon> Pronta para nova comanda</p>'}
+                </ion-card-content>
+            </ion-card>`).join('');
 
-                <ion-buttons slot="end">
-                    <ion-button fill="clear" class="btn-edit" data-id="${mesa.id}">
-                        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
-                    </ion-button>
-                    <ion-button fill="clear" color="danger" class="btn-delete" data-id="${mesa.id}">
-                        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-                    </ion-button>
-                </ion-buttons>
-            </ion-item>`).join('');
-
-        container.innerHTML = `<ion-list>${mesaItems}</ion-list>`;
+        container.innerHTML = `<div class="mesa-grid">${mesaItems}</div>`;
     }
 }
 

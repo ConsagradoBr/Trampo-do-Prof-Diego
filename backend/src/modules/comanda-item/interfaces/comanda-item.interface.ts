@@ -5,6 +5,7 @@ export interface IComandaItem {
   valor_venda: number;
   statusPg: boolean;
   statusEntrega: boolean;
+  status_preparo: string;
 }
 
 export interface ICreateComandaItemInput {
@@ -14,6 +15,7 @@ export interface ICreateComandaItemInput {
   valor_venda: number;
   statusPg?: boolean;
   statusEntrega?: boolean;
+  status_preparo?: string;
 }
 
 export interface IUpdateComandaItemInput {
@@ -23,6 +25,7 @@ export interface IUpdateComandaItemInput {
   qtd_item?: number;
   statusPg?: boolean;
   statusEntrega?: boolean;
+  status_preparo?: string;
 }
 
 export interface IComandaItemOutput extends IComandaItem {}

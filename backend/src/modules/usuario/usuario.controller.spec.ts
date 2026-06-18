@@ -98,7 +98,7 @@ describe('UsuarioController', () => {
 
       jest.spyOn(controller, 'login').mockImplementation(async () => result);
 
-      expect(await controller.login('testeuser', '123')).toBe(result);
+      expect(await controller.login({ usuario: 'testeuser', senha: '123' })).toBe(result);
     });
   });
 

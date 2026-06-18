@@ -22,6 +22,9 @@ export class ComandaItem {
   @Column({ type: 'boolean', default: false })
   statusEntrega: boolean;
 
+  @Column({ type: 'varchar', length: 20, default: 'A_PREPARAR' })
+  status_preparo: string;
+
   @ManyToOne(() => Comanda, (comanda) => comanda.itens, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'id_comanda' })
   comanda: Comanda;

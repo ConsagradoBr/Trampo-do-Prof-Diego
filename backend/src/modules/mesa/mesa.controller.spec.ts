@@ -14,9 +14,9 @@ describe('MesaController', () => {
           provide: MesaService,
           useValue: {
             // Defina aqui os métodos que o controller chama
-            findOne: jest.fn().mockResolvedValue({ id: 1, qtd_cadeiras: 4, status: true }),
-            create: jest.fn().mockResolvedValue({ id: 1, qtd_cadeiras: 4, status: true }),
-            update: jest.fn().mockResolvedValue({ id: 1, qtd_cadeiras: 6, status: true }),
+            findOne: jest.fn().mockResolvedValue({ id: 1, qtd_cadeiras: 4, status: true, status_mesa: 'DISPONIVEL' }),
+            create: jest.fn().mockResolvedValue({ id: 1, qtd_cadeiras: 4, status: true, status_mesa: 'DISPONIVEL' }),
+            update: jest.fn().mockResolvedValue({ id: 1, qtd_cadeiras: 6, status: true, status_mesa: 'DISPONIVEL' }),
             remove: jest.fn().mockResolvedValue({ id: 1 }),
             findAll: jest.fn(),
           },
@@ -36,6 +36,7 @@ describe('MesaController', () => {
       const createMesaDto = {
         qtd_cadeiras: 4,
         status: true,
+        status_mesa: 'DISPONIVEL',
       };
       const result = { id: 1, ...createMesaDto };
 
@@ -48,7 +49,7 @@ describe('MesaController', () => {
   describe('findAll', () => {
     it('should return an array of mesas', async () => {
       const result = [
-        { id: 1, qtd_cadeiras: 4, status: true },
+        { id: 1, qtd_cadeiras: 4, status: true, status_mesa: 'DISPONIVEL' },
       ];
 
       jest.spyOn(controller, 'findAll').mockImplementation(async () => result);
@@ -59,7 +60,7 @@ describe('MesaController', () => {
 
   describe('findOne', () => {
     it('should return a single mesa', async () => {
-      const result = { id: 1, qtd_cadeiras: 4, status: true };
+      const result = { id: 1, qtd_cadeiras: 4, status: true, status_mesa: 'DISPONIVEL' };
 
       jest.spyOn(controller, 'findOne').mockImplementation(async () => result);
 
@@ -70,7 +71,7 @@ describe('MesaController', () => {
   describe('update', () => {
     it('should update a mesa', async () => {
       const updateMesaDto = { id: 1, qtd_cadeiras: 6 };
-      const result = { id: 1, qtd_cadeiras: 6, status: true };
+      const result = { id: 1, qtd_cadeiras: 6, status: true, status_mesa: 'DISPONIVEL' };
 
       jest.spyOn(controller, 'update').mockImplementation(async () => result);
 

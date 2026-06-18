@@ -13,6 +13,9 @@ export class Comanda {
   @Column({ type: 'varchar', length: 100, nullable: true })
   obs_comanda: string;
 
+  @Column({ type: 'varchar', length: 20, default: 'ABERTA' })
+  status_comanda: string;
+
   @ManyToOne(() => Mesa)
   @JoinColumn({ name: 'id_mesa' })
   mesa: Mesa;

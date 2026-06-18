@@ -1,4 +1,4 @@
-import { IsBoolean, IsNotEmpty, IsNumber, IsOptional } from 'class-validator';
+import { IsBoolean, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 import { ICreateComandaItemInput } from '../interfaces/comanda-item.interface';
 
 export class CreateComandaItemDto implements ICreateComandaItemInput {
@@ -25,4 +25,9 @@ export class CreateComandaItemDto implements ICreateComandaItemInput {
   @IsBoolean()
   @IsOptional()
   statusEntrega?: boolean;
+
+  @IsString()
+  @IsOptional()
+  @IsIn(['A_PREPARAR', 'EM_PREPARO', 'ENTREGUE'])
+  status_preparo?: string;
 }

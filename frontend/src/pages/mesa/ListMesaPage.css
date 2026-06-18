@@ -1,1 +1,33 @@
+.mesa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 16px;
+}
 
+.mesa-card {
+  border-left: 5px solid var(--ion-color-success);
+}
+
+.mesa-OCUPADA {
+  border-left-color: var(--ion-color-warning);
+}
+
+.mesa-INATIVA {
+  border-left-color: var(--ion-color-medium);
+  opacity: 0.72;
+}
+
+.mesa-card-top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mesa-card p {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}

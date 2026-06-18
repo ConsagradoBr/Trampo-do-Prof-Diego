@@ -10,4 +10,7 @@ export class Mesa {
 
   @Column({ type: 'boolean', default: true })
   status: boolean;
+
+  @Column({ type: 'varchar', length: 20, default: 'DISPONIVEL' })
+  status_mesa: string;
 }

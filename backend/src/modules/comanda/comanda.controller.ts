@@ -22,14 +22,14 @@ export class ComandaController {
     return await this.comandaService.findAll(listComandaDto);
   }
 
-  @Get(':id')
-  async findOne(@Param('id') id: number): Promise<IComandaOutput> {
-    return await this.comandaService.findOne(id);
-  }
-
   @Get('mesa/:id_mesa')
   async findOneByMesaId(@Param('id_mesa') id_mesa: number): Promise<IComandaOutput> {
     return await this.comandaService.findOneByMesaId(id_mesa);
+  }
+
+  @Get(':id')
+  async findOne(@Param('id') id: number): Promise<IComandaOutput> {
+    return await this.comandaService.findOne(id);
   }
 
   @Patch(':id')

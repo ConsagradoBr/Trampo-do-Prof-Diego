@@ -1,4 +1,4 @@
-import { IsBoolean, IsInt, IsNumber, IsOptional } from 'class-validator';
+import { IsBoolean, IsInt, IsNumber, IsOptional, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class ListComandaItemDto {
@@ -26,5 +26,9 @@ export class ListComandaItemDto {
   @IsBoolean()
   @Type(() => Boolean)
   statusEntrega?: boolean;
+
+  @IsOptional()
+  @IsString()
+  status_preparo?: string;
 
 }

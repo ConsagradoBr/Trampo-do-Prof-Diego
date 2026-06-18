@@ -1,4 +1,4 @@
-import { IsInt, IsOptional } from 'class-validator';
+import { IsInt, IsOptional, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class ListMesaDto {
@@ -11,4 +11,8 @@ export class ListMesaDto {
   @IsInt()
   @Type(() => Number)
   qtd_cadeiras?: number;
+
+  @IsOptional()
+  @IsString()
+  status_mesa?: string;
 }

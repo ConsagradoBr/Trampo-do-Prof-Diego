@@ -28,6 +28,7 @@ import '@ionic/core/css/display.css';
 // PAGES
 import './pages/login/LoginPage.js';
 import './pages/home/HomePage.js';
+import './pages/comandas/ComandasPage.js';
 
 // PRODUTO
 import './pages/produto/ListProdutoPage.js';

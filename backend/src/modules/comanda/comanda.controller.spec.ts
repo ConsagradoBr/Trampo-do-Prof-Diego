@@ -16,10 +16,10 @@ describe('ComandaController', () => {
           provide: ComandaService,
           useValue: {
             // Defina aqui os métodos que o controller chama
-            findOne: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, ts_comanda: new Date() }),
-            findOneByMesaId: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, ts_comanda: new Date() }),
-            create: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, ts_comanda: new Date() }),
-            update: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, ts_comanda: new Date() }),
+            findOne: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, status_comanda: 'ABERTA', ts_comanda: new Date() }),
+            findOneByMesaId: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, status_comanda: 'ABERTA', ts_comanda: new Date() }),
+            create: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, status_comanda: 'ABERTA', ts_comanda: new Date() }),
+            update: jest.fn().mockResolvedValue({ id: 1, id_mesa: 1, status_comanda: 'ABERTA', ts_comanda: new Date() }),
             remove: jest.fn().mockResolvedValue({ id: 1 }),
             findAll: jest.fn(),
           },
@@ -37,7 +37,7 @@ describe('ComandaController', () => {
 
   describe('create', () => {
     it('should create a new comanda', async () => {
-      const createDto = { id_mesa: 1, obs_comanda: 'Teste' };
+      const createDto = { id_mesa: 1, obs_comanda: 'Teste', status_comanda: 'ABERTA' };
       const result = { id: 1, ts_comanda: new Date(), ...createDto };
       jest.spyOn(service, 'create').mockImplementation(async () => result);
 
@@ -48,7 +48,7 @@ describe('ComandaController', () => {
 
   describe('findAll', () => {
     it('should return an array of comandas', async () => {
-      const result = [{ id: 1, id_mesa: 1, ts_comanda: new Date() }];
+      const result = [{ id: 1, id_mesa: 1, status_comanda: 'ABERTA', ts_comanda: new Date() }];
       const query = { id_mesa: 1 };
       jest.spyOn(service, 'findAll').mockImplementation(async () => result);
 
@@ -59,7 +59,7 @@ describe('ComandaController', () => {
 
   describe('findOne', () => {
     it('should return a single comanda by id', async () => {
-      const result = { id: 1, id_mesa: 1, ts_comanda: new Date() };
+      const result = { id: 1, id_mesa: 1, status_comanda: 'ABERTA', ts_comanda: new Date() };
       jest.spyOn(service, 'findOne').mockImplementation(async () => result);
 
       expect(await controller.findOne(1)).toBe(result);
@@ -69,7 +69,7 @@ describe('ComandaController', () => {
 
   describe('findOneByMesaId', () => {
     it('should return a comanda by mesa id', async () => {
-      const result = { id: 1, id_mesa: 5, ts_comanda: new Date() };
+      const result = { id: 1, id_mesa: 5, status_comanda: 'ABERTA', ts_comanda: new Date() };
       jest.spyOn(service, 'findOneByMesaId').mockImplementation(async () => result);
 
       expect(await controller.findOneByMesaId(5)).toBe(result);
@@ -79,7 +79,7 @@ describe('ComandaController', () => {
 
   describe('update', () => {
     it('should update a comanda', async () => {
-      const updateDto = { id: 1, id_mesa: 1, obs_comanda: 'Teste'};
+      const updateDto = { id: 1, id_mesa: 1, obs_comanda: 'Teste', status_comanda: 'ABERTA'};
       const result = { ts_comanda: new Date(), ...updateDto };
       jest.spyOn(service, 'update').mockImplementation(async () => result);
 

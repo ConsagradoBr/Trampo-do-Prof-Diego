@@ -20,16 +20,6 @@ export class ComandaItemController {
     return await this.comandaItemService.findAll(listComandaItemDto);
   }
 
-  @Get(':id_comanda/:id_produto')
-  async findOne(@Param('id_comanda') id_comanda: number, @Param('id_produto') id_produto: number): Promise<IComandaItemOutput> {
-    return await this.comandaItemService.findOne(id_comanda, id_produto);
-  }
-
-  @Get(':id_comanda')
-  async findByComanda(@Param('id_comanda') id_comanda: number) {
-    return await this.comandaItemService.findAll({ id_comanda });
-  }
-
   @Get('status-pg/:id_comanda')
   async findByComandaPaga(@Param('id_comanda') id_comanda: number, @Param('statusPg') statusPg: boolean): Promise<IComandaItemOutput[]> {
     return await this.comandaItemService.findAll({ id_comanda, statusPg: true });
@@ -38,6 +28,16 @@ export class ComandaItemController {
   @Get('status-entrega/:id_comanda')
   async findByComandaEntrega(@Param('id_comanda') id_comanda: number, @Param('statusEntrega') statusEntrega: boolean): Promise<IComandaItemOutput[]> {
     return await this.comandaItemService.findAll({ id_comanda, statusEntrega: true });
+  }
+
+  @Get(':id_comanda/:id_produto')
+  async findOne(@Param('id_comanda') id_comanda: number, @Param('id_produto') id_produto: number): Promise<IComandaItemOutput> {
+    return await this.comandaItemService.findOne(id_comanda, id_produto);
+  }
+
+  @Get(':id_comanda')
+  async findByComanda(@Param('id_comanda') id_comanda: number) {
+    return await this.comandaItemService.findAll({ id_comanda });
   }
 
   @Patch(':id_comanda/:id_produto')

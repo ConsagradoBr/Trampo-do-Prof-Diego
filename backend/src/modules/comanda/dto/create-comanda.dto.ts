@@ -1,4 +1,4 @@
-import { IsInt, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 import { ICreateComandaInput } from '../interfaces/comanda.interface';
 
 export class CreateComandaDto implements ICreateComandaInput {
@@ -10,4 +10,9 @@ export class CreateComandaDto implements ICreateComandaInput {
   @IsOptional()
   @MaxLength(100)
   obs_comanda?: string;
+
+  @IsString()
+  @IsOptional()
+  @IsIn(['ABERTA', 'EM_PREPARO', 'FECHADA', 'CANCELADA'])
+  status_comanda?: string;
 }

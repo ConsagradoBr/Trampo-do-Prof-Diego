@@ -22,12 +22,23 @@ const createAndInjectionMenu = () => {
         <ion-content>
             <ion-list>
                 <ion-item button class="menu-item" data-url="/home">
+                    <ion-icon slot="start" name="restaurant-outline"></ion-icon>
                     <ion-label>Home</ion-label>
                 </ion-item>
+                <ion-item button class="menu-item" data-url="/comandas">
+                    <ion-icon slot="start" name="receipt-outline"></ion-icon>
+                    <ion-label>Comandas</ion-label>
+                </ion-item>
+                <ion-item button class="menu-item" data-url="/mesa">
+                    <ion-icon slot="start" name="grid-outline"></ion-icon>
+                    <ion-label>Mesas</ion-label>
+                </ion-item>
                 <ion-item button class="menu-item" data-url="/produto/list">
+                    <ion-icon slot="start" name="cafe-outline"></ion-icon>
                     <ion-label>Produtos</ion-label>
                 </ion-item>
                 <ion-item button class="menu-item" data-url="/usuario/list">
+                    <ion-icon slot="start" name="people-outline"></ion-icon>
                     <ion-label>Usuários</ion-label>
                 </ion-item>
             </ion-list>
